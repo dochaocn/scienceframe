@@ -8,7 +8,7 @@ def finish(studio,obj,material,name):
     if obj.data is not None and hasattr(obj.data,"materials"):obj.data.materials.append(studio.material(material))
     return studio.native(obj)
 
-def sphere(studio,pos,radius=.18,material=m.ELECTRON,name="electron"):
+def sphere(studio,pos,radius=.18,material=m.ACCENT_VIOLET,name="sphere"):
     import bpy
     bpy.ops.mesh.primitive_uv_sphere_add(segments=64,ring_count=40,radius=radius,location=pos)
     ob=bpy.context.object
@@ -44,9 +44,3 @@ def wire(studio,points,radius=.045,material=m.COPPER,name="wire",closed=False):
     for p,co in zip(sp.points,pts):p.co=(*co,1.)
     ob=bpy.data.objects.new(name,data);studio.scene.collection.objects.link(ob)
     return finish(studio,ob,material,name)
-
-def magnet(studio,center=(0,0,0),length=2.,width=.65,height=.65):
-    x,y,z=center
-    left=rounded_box(studio,(x-length/4,y,z),(length/2,width,height),.04,m.BLUE,"magnet S")
-    right=rounded_box(studio,(x+length/4,y,z),(length/2,width,height),.04,m.RED,"magnet N")
-    return left,right

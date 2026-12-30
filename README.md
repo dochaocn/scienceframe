@@ -1,6 +1,6 @@
 # ScienceFrame (SF)
 **面向 AI Agent 的独立高精度三维科普制作框架。**  
-不是一个预制视频，也不是仅靠提示词生成视频的模型。ScienceFrame 把已确认的画面、材质、三维建模、配音与验收规范固化为源代码和文档。新模型只需设计新主题、科学分镜与具体三维行为，复用统一生产基础。v0.4 默认 Blender 原生自动建模 + ModernGL 高速渲染。AI Agent 自动编写和执行 bpy 脚本，用户无需参与建模。保留 Blender 原生高画质模式及旧版直接 ModernGL 模式。
+不是一个预制视频，也不是仅靠提示词生成视频的模型。ScienceFrame 把已确认的画面、材质、三维建模、配音与验收规范固化为源代码和文档。新模型只需设计新主题、科学分镜与具体三维行为，复用统一生产基础。v0.4.1 默认 Blender 原生自动建模 + ModernGL 高速渲染。AI Agent 自动编写和执行 bpy 脚本，用户无需参与建模。保留 Blender 原生高画质模式。
 
 ## 目录
 ```
@@ -13,11 +13,12 @@ docs/SCENE_API.md            # 项目配置和三维 API
 docs/REVIEW_TEMPLATE.md      # 每集科学/画面复核记录模板
 scienceframe/                # 公共几何、组件、材质、真3D渲染、TTS/字幕/混音、CLI
 assets/music/periodic.mp3    # 所有者授权的 LF 原音乐，固定0.7
-examples/blender-native-demo/# Blender 原生 bpy 短可运行示例
-examples/lorentz-demo/       # 原有参数几何示例（亦可由 Blender 渲染）
-examples/capacitor-demo/     # 第二个独立短示例
+examples/physics/            # 洛伦兹力、电容器，唯一规范入口
+examples/mathematics/        # 数学示例
+examples/chemistry/          # 化学示例
+examples/engineering/        # 工程示例
+examples/astronomy/          # 天文示例
 examples/template/          # 每个新课题的空白模板
-references/                 # 此前完整成片的代码摘录（不参与默认运行）
 tests/                      # 无声与数值/框架测试
 ```
 
@@ -42,24 +43,25 @@ Linux 云端 TTS证书异常时按实际系统路径配置 `SCIENCEFRAME_CA_FILE
 |---|---|---|---|
 | hybrid（默认） | Blender 原生 bpy | ModernGL 4×MSAA | 日常科普的速度与质感 |
 | blender | Blender 原生 bpy | Cycles/Eevee | 复杂材质、透射、纹理及高品质布光 |
-| moderngl | 旧 Python 参数化模型 | ModernGL | 明确需要兼容的旧项目 |
 
 混合桥接读取 Blender 求值后的三角网格、逐角法线、材质分组、每帧对象/world 与相机投影矩阵。常量 Principled PBR 输入保留，光照与色调由统一 SF GL shader 实现；不承诺与原生 Blender 像素级一致。纹理、透明、体积等不支持的材质会明确报错，需选原生 Blender。详情见 [SCENE_API](docs/SCENE_API.md)。
 
 ## 从可运行示例开始
 ```bash
-python -m scienceframe prepare examples/blender-native-demo --tts
-python -m scienceframe validate examples/blender-native-demo
-python -m scienceframe preview examples/blender-native-demo
-# 打开 examples/blender-native-demo/.work/preview/contact.jpg 人工检查
-python -m scienceframe build examples/blender-native-demo --preview-reviewed
-python -m scienceframe verify examples/blender-native-demo
+python -m scienceframe prepare examples/physics/lorentz-force --tts
+python -m scienceframe validate examples/physics/lorentz-force
+python -m scienceframe preview examples/physics/lorentz-force
+# 打开 examples/physics/lorentz-force/.work/preview/contact.jpg 人工检查
+python -m scienceframe build examples/physics/lorentz-force --preview-reviewed
+python -m scienceframe verify examples/physics/lorentz-force
 ```
-正式生成：`examples/blender-native-demo/output/demo.mp4`、`cover-3x4.png`、`verification.json`，源目录有 captions.ass/SRT、timeline.json、voice.wav。默认 BGM 使用仓库内授权素材，使用 `--no-bgm` 可以无配乐。可运行例是短示范，而非完整4:50已交付的课程（完整课源码参照 references）。
+正式生成：`examples/physics/lorentz-force/output/demo.mp4`、`cover-3x4.png`、`verification.json`，源目录有 captions.ass/SRT、timeline.json、voice.wav。默认 BGM 使用仓库内授权素材，使用 `--no-bgm` 可以无配乐。可运行例只演示学科接口和真实渲染、科学校验，不是正式发布用完整课程或后续视频模板。新课题必须重新设计论证、讲解和三维场景。
 如离线，请提供每段对应 id 名的 WAV（`prepare --voice-dir /path/to/wavs`）；`--silent` 仅用于无声测试，不是正式配音成片。
 
 ## 学科支持
-运行 python -m scienceframe domains 查看学科、技能和示例。现有物理使用公共组件；数学提供有限圆柱完整斜截线解析与原生 Blender 场景；化学提供分子图、球棍模型、整数计量及元素/电荷守恒；工程提供普通齿轮教学模型、节圆传动比、相位与轮廓碰撞检查；天文提供理想椭圆轨道、开普勒时间求值、等面积与天体组件。每个学科逐步新增有科学验收的可运行组件，默认共用 hybrid 渲染。用 --domain 选择学科，AI 需先读相应 SKILL.md。
+运行 python -m scienceframe domains 查看学科、技能和示例。物理专属器件、语义材料和科学函数统一归入 scienceframe/domains/physics；数学提供有限圆柱完整斜截线解析与原生 Blender 场景；化学提供分子图、球棍模型、整数计量及元素/电荷守恒；工程提供普通齿轮教学模型、节圆传动比、相位与轮廓碰撞检查；天文提供理想椭圆轨道、开普勒时间求值、等面积与天体组件。每个学科逐步新增有科学验收的可运行组件，默认共用 hybrid 渲染。用 --domain 选择学科，AI 需先读相应 SKILL.md。
+
+公共核心只提供无学科依赖的通用几何、材质、原生建模、渲染与视频合成。物理专属磁铁、极板、电池、电阻、场方向和粒子语义色标均由 physics 域实现。所有五学科示例遵循 examples/<domain>/<topic>/，空白模板独立保留；生成的字幕、时间轴、视频和音轨不跟踪。只支持基于 Blender 建模的 hybrid 和 blender 两种模式，旧直接参数化 GL 路线和历史课程摘录已移除。
 
 ## 新课题
 ```bash

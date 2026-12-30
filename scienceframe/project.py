@@ -19,7 +19,7 @@ def read_project(directory):
     for k in ("width","height","fps","msaa","crf","segment_frames"):
         if not isinstance(cfg[k],int):raise ValueError(f"{k} must be integer")
     if cfg["width"]%2 or cfg["height"]%2 or min(cfg["width"],cfg["height"],cfg["fps"],cfg["segment_frames"])<=0:raise ValueError("invalid video specification")
-    if cfg["engine"] not in ("hybrid","blender","moderngl"):raise ValueError("unsupported renderer")
+    if cfg["engine"] not in ("hybrid","blender"):raise ValueError("unsupported renderer")
     if cfg["blender_render_engine"] not in ("CYCLES","BLENDER_EEVEE_NEXT","BLENDER_EEVEE"):raise ValueError("unsupported Blender renderer")
     if not isinstance(cfg["blender_samples"],int) or cfg["blender_samples"]<1:raise ValueError("invalid Blender sample count")
     if cfg["bgm_volume"]<0:raise ValueError("invalid bgm volume")
@@ -30,7 +30,11 @@ def load_scene(p):
     spec=importlib.util.spec_from_file_location(name,p/"scene.py")
     module=importlib.util.module_from_spec(spec);sys.modules[name]=module
     spec.loader.exec_module(module) # executes the local user-authored episode module, not arbitrary network code
-    return module.Episode()
+    episode=module.Episode()
+    for method in ("blender_setup","blender_frame","validate"):
+        if not callable(getattr(episode,method,None)):
+            raise ValueError(f"Episode must implement {method}; SF always models in Blender")
+    return episode
 
 def read_timeline(p,cfg):
     t=json.loads((p/"timeline.json").read_text())

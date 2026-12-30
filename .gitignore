@@ -17,3 +17,8 @@ assets/music/*.wav
 assets/music/*.m4a
 !assets/music/periodic.mp3
 .DS_Store
+
+# Example render products are regenerated from project.json.
+examples/**/captions.ass
+examples/**/captions.srt
+examples/**/timeline.json

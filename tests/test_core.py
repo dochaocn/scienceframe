@@ -27,7 +27,7 @@ class CoreTests(unittest.TestCase):
         with self.assertRaises(ValueError):find_frame(t,4)
     def test_hybrid_default_and_native_import(self):
         from scienceframe import blender_components
-        p,c=read_project(Path(__file__).resolve().parents[1]/"examples/blender-native-demo")
+        p,c=read_project(Path(__file__).resolve().parents[1]/"examples/physics/lorentz-force")
         self.assertEqual(c["engine"],"hybrid")
         self.assertEqual(c["blender_render_engine"],"CYCLES")
         from scienceframe.project import load_scene

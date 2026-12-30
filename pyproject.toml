@@ -3,13 +3,12 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "scienceframe"
-version = "0.4.0"
+version = "0.4.1"
 description = "Model-independent high-precision 3D science video toolkit"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26,<3", "Pillow>=10", "moderngl>=5.12,<6", "glcontext>=3.0,<4"]
 [project.optional-dependencies]
 voice = ["edge-tts>=7,<8", "certifi"]
-legacy = ["moderngl>=5.12,<6", "glcontext>=3.0,<4"]
 [project.scripts]
 scienceframe = "scienceframe.cli:main"
 [tool.setuptools.packages.find]

@@ -18,4 +18,4 @@ BASE=hexmat('2D4962',.35,.45);CERAMIC=hexmat('E0E2D9',.06,.39);RUBBER=hexmat('18
 RED=hexmat('D76451',.12,.43);BLUE=hexmat('5DABE3',.20,.42,.14);GOLD=hexmat('FFCF73',.24,.42,.16)
 PURPLE=hexmat('D6B7FB',.15,.35,.23);CYAN=hexmat('5BD9EE',.13,.42,.22);GREEN=hexmat('8BE3AB',.13,.43,.20);WHITE=hexmat('DAE8EB',.06,.5,.10)
 STAGE=Material((.027,.051,.083),.48,.52);INLAY=Material((.045,.082,.13),.4,.55);PATH=Material((.12,.33,.46),.3,.64,.18)
-ELECTRON=Material((.49,.17,.82),.22,.34,.42);VELOCITY=Material((.055,.76,.87),.22,.38,.50);FORCE=Material((.98,.52,.06),.24,.38,.44);MAGNETIC=Material((.13,.65,.33),.24,.43,.23)
+ACCENT_VIOLET=Material((.49,.17,.82),.22,.34,.42);ACCENT_CYAN=Material((.055,.76,.87),.22,.38,.50);ACCENT_AMBER=Material((.98,.52,.06),.24,.38,.44);ACCENT_GREEN=Material((.13,.65,.33),.24,.43,.23)

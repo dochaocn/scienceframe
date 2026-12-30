@@ -12,7 +12,7 @@ class Episode:
     def blender_setup(self, studio):
         import bpy
         self.box=bc.rounded_box(studio,(0,0,0),(2,1,.4),.12,m.BRASS,"beveled box")
-        self.ball=bc.sphere(studio,(-1,0,.7),.2,m.ELECTRON,"moving electron")
+        self.ball=bc.sphere(studio,(-1,0,.7),.2,m.ACCENT_VIOLET,"moving electron")
         self.wire=bc.wire(studio,[(-1,0,.3),(0,.6,.3),(1,0,.3)],.04,m.COPPER,"native curve")
         self.render_only=bc.rounded_box(studio,(0,-1,0),(1,.5,.3),.12,m.BRASS,"render-only bevel")
         self.render_only.modifiers[0].show_viewport=False

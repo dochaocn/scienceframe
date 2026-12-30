@@ -9,7 +9,7 @@ def main(argv=None):
     p=argparse.ArgumentParser(prog="scienceframe",description="真实三维科普制作框架 (SF)")
     sp=p.add_subparsers(dest="action",required=True)
     doctor=sp.add_parser("doctor",help="检查FFmpeg/字体/Blender")
-    doctor.add_argument("--backend",default="auto");doctor.add_argument("--engine",choices=("hybrid","blender","moderngl"),default="hybrid")
+    doctor.add_argument("--backend",default="auto");doctor.add_argument("--engine",choices=("hybrid","blender"),default="hybrid")
     sp.add_parser("domains",help="列出已支持的学科、技能与示例")
     new=sp.add_parser("new",help="复制空白课题模板");new.add_argument("directory");new.add_argument("--title",default="待填写题目");new.add_argument("--domain",choices=tuple(DOMAINS),default="physics")
     pre=sp.add_parser("prepare",help="统一配音、整数帧时间轴、ASS/SRT");pre.add_argument("directory")
@@ -29,10 +29,8 @@ def main(argv=None):
         if a.engine=="blender":
             from .blender_backend import doctor
             print(json.dumps({"python":sys.version.split()[0],"engine":"blender","blender":doctor(),"font":prod.choose_font(),"ffmpeg":shutil.which("ffmpeg")},ensure_ascii=False,indent=2));return
-        blender_info=None
-        if a.engine=="hybrid":
-            from .blender_backend import doctor
-            blender_info=doctor()
+        from .blender_backend import doctor
+        blender_info=doctor()
         import moderngl
         from .renderer import Studio
         s=Studio(320,480,4,a.backend)

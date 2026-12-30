@@ -1,0 +1,32 @@
+{
+  "id": "capacitor",
+  "title": "电容器极板电荷与电场的变化",
+  "description": "Physics domain API and scientific-check demonstration; not a content template.",
+  "output_name": "demo",
+  "cover_cue": "charge",
+  "bgm": "../../../assets/music/periodic.mp3",
+  "cues": [
+    {
+      "id": "charge",
+      "heading": "极板积累异号电荷",
+      "narration": "正极板失去电子，负极板得到电子。两块极板彼此绝缘，电子没有穿过空隙。",
+      "details": [
+        "正板：净正电荷　负板：净负电荷",
+        "电荷符号数量仅示意"
+      ],
+      "duration": 7
+    },
+    {
+      "id": "field",
+      "heading": "板间电场变化",
+      "narration": "随着异号电荷积累，板间电场增强。在忽略边缘效应的理想真空平行板中，电场与电荷量成正比。",
+      "details": [
+        "E = Q / (ε₀ A)",
+        "电场由正板指向负板"
+      ],
+      "duration": 8
+    }
+  ],
+  "domain": "physics",
+  "engine": "hybrid"
+}

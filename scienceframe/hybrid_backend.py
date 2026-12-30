@@ -55,7 +55,7 @@ class BridgeRenderer:
         return self.last_pixels
 
 def iter_frames(root,cfg,t,frames,width=None,height=None):
-    """Yield bottom-up RGB frames as in the legacy GL Studio. Batch cache is temporary."""
+    """Yield bottom-up RGB frames for FFmpeg and the shared GL Studio. Batch cache is temporary."""
     frames=list(frames)
     with tempfile.TemporaryDirectory(prefix="sf-model-bridge-") as td:
         manifest=export_jobs(root,cfg,t,frames,td,width,height)

@@ -156,7 +156,7 @@ def main():
     cfg,t=req["cfg"],req["timeline"]
     episode=load_scene(root)
     studio=BlenderStudio(req["width"],req["height"],cfg,model_only=True)
-    if hasattr(episode,"blender_setup"):episode.blender_setup(studio)
+    episode.blender_setup(studio)
     frames=[];geometry_cache={}
     for frame in req["frames"]:
         cue,k,n=find_frame(t,frame)

@@ -113,10 +113,7 @@ class BlenderStudio:
         return ob
     def prepare_frame(self,episode,cue,local,n):
         self.cursor=0
-        if hasattr(episode,"blender_frame"):
-            episode.blender_frame(self,cue,local/max(1,n-1),local,n)
-        else:
-            episode.static(self,cue);episode.dynamic(self,cue,local/max(1,n-1),local,n)
+        episode.blender_frame(self,cue,local/max(1,n-1),local,n)
         for ob in self.objects[self.cursor:]:ob.hide_render=True
         bpy.context.view_layer.update()
     def render(self,episode,cue,local,n,output):
@@ -127,7 +124,7 @@ def main():
     req=json.loads(Path(sys.argv[sys.argv.index("--")+1]).read_text());root=Path(req["root"])
     cfg,t=req["cfg"],req["timeline"];scene=load_scene(root)
     studio=BlenderStudio(req["width"],req["height"],cfg)
-    if hasattr(scene,"blender_setup"):scene.blender_setup(studio)
+    scene.blender_setup(studio)
     for job in req["jobs"]:
         cue,k,n=find_frame(t,job["frame"]);studio.scene.frame_set(job["frame"]+1)
         studio.render(scene,cue,k,n,job["output"])

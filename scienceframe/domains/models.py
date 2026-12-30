@@ -1,5 +1,4 @@
 """Common helpers for native Blender models across science domains."""
-import math
 
 def set_wire_points(obj,points):
     pts=list(points)
