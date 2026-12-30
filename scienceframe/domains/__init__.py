@@ -4,6 +4,8 @@ DOMAINS = {
                 "examples": ["examples/blender-native-demo", "examples/capacitor-demo"]},
     "chemistry": {"title":"化学","skill":"skills/chemistry/SKILL.md",
                   "examples":["examples/chemistry/methane-conservation"]},
+    "engineering": {"title":"工程","skill":"skills/engineering/SKILL.md",
+                    "examples":["examples/engineering/spur-gear-ratio"]},
     "mathematics": {"title": "数学", "skill": "skills/mathematics/SKILL.md",
                     "examples": ["examples/mathematics/cylinder-section"]},
 }

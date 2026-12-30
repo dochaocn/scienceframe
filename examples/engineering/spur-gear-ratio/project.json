@@ -1,0 +1,12 @@
+{
+ "id":"spur-gear-ratio",
+ "domain":"engineering",
+ "title":"小齿轮带动大齿轮，转速为什么变慢？",
+ "engine":"hybrid",
+ "bgm":"../../../assets/music/periodic.mp3",
+ "cover_cue":"ratio",
+ "cues":[
+  {"id":"observation","heading":"两个外啮合齿轮","narration":"金色主动轮有十八齿，银色从动轮有三十六齿。注意两个旋转标记：小轮转得更快，两个轮转向相反。","details":["主动轮：18 齿","从动轮：36 齿","教学齿形、非加工模型"],"duration":5.5},
+  {"id":"ratio","heading":"节圆速度相等","narration":"同模数的齿轮，节圆半径和齿数成正比。两节圆相切，切点的切向速度相同。大轮半径是小轮两倍，所以角速度大小减半，小轮转两圈，大轮反向转一圈。","details":["青色圆：节圆","|ω₁|r₁ = |ω₂|r₂","ω₂ / ω₁ = −18/36 = −1/2"],"duration":6}
+ ]
+}
