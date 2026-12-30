@@ -1,3 +1,21 @@
+# ScienceFrame v0.2.0 Blender 升级验收记录
+2026-12-30。本版新课题默认由 AI Agent 编写 bpy 脚本完成三维建模和 Cycles 渲染，不需要用户手动建模；旧 ModernGL 仍可显式选择。
+
+## 本次实测
+- Linux 环境 Blender 4.3.2、Blender 内置 NumPy 2.2.4；外部 Python 3.12.16、FFmpeg 和 Noto CJK 字体 doctor 通过。
+- 原有参数化 Lorentz 示例的真实 Blender/Cycles 360×640 两帧均成功生成；Eevee 360×640 单帧成功，CPU 离屏驱动有 EGL 警告且耗时较长，不设为默认。
+- 新原生 bpy 示例使用 Blender UV 球、倒角盒、曲线、圆柱、Principled 材质与程序化运动。低分辨率 180×320、24 fps、3 帧的无声技术测试通过 prepare、物理校验、预览、分段渲染、固定配乐混音、字幕叠加、1200×1600 封面、FFmpeg 全部帧解码及成片规格检查。该测试不等于正式课片或画质验收。
+- 本机构建没有 OpenImageDenoise，已显式检测并禁用不支持的降噪；正式制作优先官方 Blender 完整版、可用 GPU 与更高采样，不能以低采样技术测试冒充高精度成片。
+- 8项基础单元测试通过（含 Blender 默认后端与独立加载原生 bpy 示例检查）；Mac 15 个 Python 文件语法检查通过。
+- 旧科学审核、TTS/ASS/SRT、0.7 固定背景音乐、CRF8 编码、断点与成品检查逻辑保留。没有重新生成或覆盖既有完整科普视频。
+
+## 未验证
+- Mac Apple Silicon 已实测 Blender 5.3.1 / NumPy 2.3.4 / OIDN 可用，通过同一原生 bpy worker 后台渲染180×320单帧（PNG）。Mac GPU / Eevee 和完整 TTS/FFmpeg 流程未验证；持续数分钟正式成片的性能和画质须按具体场景复查。
+- 本轮无声烟测没有重新试听 TTS；新课题仍需真实配音、关键镜头审核、全片核查运动与碰撞。
+- 兼容接口与原生 bpy 共存，不能自动把任意现有场景转成科学正确的 Blender 动画。
+
+---
+
 # ScienceFrame v0.1.0 验收记录
 2026-12-30。此记录针对独立公共引擎与两套新 API 短示例，不是对任何未来新课题自动背书。
 

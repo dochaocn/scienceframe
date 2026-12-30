@@ -1,4 +1,27 @@
-# Scene API
+# Scene API：默认 Blender
+v0.2 以 Blender 原生 bpy 为主，公共参数化几何描述仍可直接转换成 Blender Mesh。AI 编写脚本和运行命令即可完成全流程。需要更复杂几何时直接使用 bpy、曲线、修改器及可复用材质；不要要求用户手动建模。
+
+```python
+from scienceframe.renderer import Camera
+from scienceframe import blender_components as bc, materials as m
+class Episode:
+    def blender_setup(self, studio):
+        self.base = bc.rounded_box(studio,(0,0,0),(5,3,.3),.1,m.STAGE)
+        self.electron = bc.sphere(studio,(-2,0,.75),.23)
+    def blender_frame(self, studio, cue, progress, local_frame, cue_frames):
+        studio.camera(Camera())
+        self.electron.location = (-2+4*progress,0,.75)
+    def validate(self,timeline):
+        return [{"name":"先写真实物理与间距测试","pass":False}]
+```
+- `blender_setup(studio)` 在每个后台渲染进程开始时执行一次；`blender_frame(...)` 按全局帧/当前镜头时间设置状态。必须支持任意帧独立求值，不能依赖上一帧，保证预览与断点一致。
+- `blender_components.py` 提供原生 UV 球、倒角盒、圆柱、曲线导线、磁铁。已有 `components.py` 的参数化器件亦可经 `studio.draw` 转为 bpy Mesh。新课题复杂模型直接使用 bpy，再 `studio.native(obj)` 关闭投影；`studio.material(m)` 提供共享 Principled 材质。应用精细倒角、曲面和平滑法线。
+- `Camera` 控制实际正交 3D 相机与留白。可定制 Blender 相机、灯光及材质节点，但必须验证构图、物理和无意外投影；渲染不使用2D贴图假冒三维。
+- 只有 Blender 进程内才导入 bpy/mathutils：`validate` 与科学计算在外部 Python 运行，因此文件顶层不得无条件 import bpy。
+- 配置 `engine: "blender"`（默认），`blender_render_engine: "CYCLES"`，`blender_samples: 64`，`blender_device: "CPU"`。GPU 可显式选 METAL/CUDA/OPTIX/HIP 等，经实机验证才启用。旧兼容选择 `engine: "moderngl"`。Eevee 可选 `BLENDER_EEVEE_NEXT`，需确认驱动。云端 Blender 套件不含 OIDN 时需增加采样或换官方完整版，绝不能将噪点测试当正式画质。
+- FFmpeg 合成、混音、字幕、3:4封面和验证完全沿用现有工具。
+
+## 原通用几何接口（Blender 兼容与 ModernGL）
 每个课题仅需 `project.json` 与 `scene.py`（以及可选本地素材）。运行目录为仓库根，模块通过项目位置加载。
 
 ```python

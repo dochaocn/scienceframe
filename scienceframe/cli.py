@@ -7,8 +7,8 @@ from .project import read_project,read_timeline,fingerprint
 def main(argv=None):
     p=argparse.ArgumentParser(prog="scienceframe",description="真实三维科普制作框架 (SF)")
     sp=p.add_subparsers(dest="action",required=True)
-    doctor=sp.add_parser("doctor",help="检查FFmpeg/字体/OpenGL")
-    doctor.add_argument("--backend",default="auto")
+    doctor=sp.add_parser("doctor",help="检查FFmpeg/字体/Blender")
+    doctor.add_argument("--backend",default="auto");doctor.add_argument("--engine",choices=("blender","moderngl"),default="blender")
     new=sp.add_parser("new",help="复制空白课题模板");new.add_argument("directory");new.add_argument("--title",default="待填写题目")
     pre=sp.add_parser("prepare",help="统一配音、整数帧时间轴、ASS/SRT");pre.add_argument("directory")
     g=pre.add_mutually_exclusive_group(required=True);g.add_argument("--tts",action="store_true");g.add_argument("--voice-dir");g.add_argument("--silent",action="store_true")
@@ -19,12 +19,16 @@ def main(argv=None):
     seg=sp.add_parser("_segment",help=argparse.SUPPRESS);seg.add_argument("directory");seg.add_argument("start",type=int);seg.add_argument("end",type=int);seg.add_argument("output")
     a=p.parse_args(argv)
     if a.action=="doctor":
-        import moderngl,numpy,PIL
-        from .renderer import Studio
+        import numpy,PIL
         for exe in ("ffmpeg","ffprobe"):
             if not shutil.which(exe):raise SystemExit(f"Missing {exe}")
         filters=prod.run(["ffmpeg","-hide_banner","-filters"],capture_output=True,text=True).stdout
         if not all(s in filters for s in ("gradfun","ass")):raise SystemExit("FFmpeg missing gradfun or libass")
+        if a.engine=="blender":
+            from .blender_backend import doctor
+            print(json.dumps({"python":sys.version.split()[0],"engine":"blender","blender":doctor(),"font":prod.choose_font(),"ffmpeg":shutil.which("ffmpeg")},ensure_ascii=False,indent=2));return
+        import moderngl
+        from .renderer import Studio
         s=Studio(320,480,4,a.backend)
         print(json.dumps({"python":sys.version.split()[0],"numpy":numpy.__version__,"pillow":PIL.__version__,"moderngl":moderngl.__version__,"GL":s.ctx.info["GL_RENDERER"],"GL_version":s.ctx.info["GL_VERSION"],"msaa":s.samples,"font":prod.choose_font(),"ffmpeg":shutil.which("ffmpeg")},ensure_ascii=False,indent=2));return
     if a.action=="new":

@@ -6,8 +6,6 @@ from pathlib import Path
 from dataclasses import dataclass
 from collections import OrderedDict
 import numpy as np
-from PIL import Image
-import moderngl as gl
 from . import geometry as g, materials as mat
 from .shader import VERT, FRAG
 
@@ -44,6 +42,8 @@ def curve(mesh,material=mat.PATH,factor=1.,name=""):
 
 class Studio:
     def __init__(self,width=1080,height=1920,samples=4,backend="auto"):
+        global gl
+        import moderngl as gl
         os.environ.setdefault("MESA_SHADER_CACHE_DIR",str(Path(".cache").resolve()))
         self.width,self.height=int(width),int(height)
         if min(self.width,self.height)<=0 or self.width%2 or self.height%2:raise ValueError("even positive dimensions required")
@@ -102,6 +102,7 @@ float glow=exp(-dot(p,p)*3.2);frag=vec4(mix(vec3(.043,.068,.110),vec3(.105,.177,
         self.ctx.copy_framebuffer(self.resolve,self.fbo)
         return self.resolve.read(components=3,alignment=1)
     def image(self,scene,cue,local_frame,cue_frames):
+        from PIL import Image
         return Image.frombytes('RGB',(self.width,self.height),self.render(scene,cue,local_frame,cue_frames)).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
 
 class Scene:

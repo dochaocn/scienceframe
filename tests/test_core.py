@@ -25,6 +25,15 @@ class CoreTests(unittest.TestCase):
         t={"frames":4,"rows":[{"start_frame":0,"end_frame":2,"id":"a"},{"start_frame":2,"end_frame":4,"id":"b"}]}
         self.assertEqual(find_frame(t,2)[0]["id"],"b");self.assertEqual(find_frame(t,3)[1:],(1,2))
         with self.assertRaises(ValueError):find_frame(t,4)
+    def test_blender_default_and_native_import(self):
+        from scienceframe import blender_components
+        p,c=read_project(Path(__file__).resolve().parents[1]/"examples/blender-native-demo")
+        self.assertEqual(c["engine"],"blender")
+        self.assertEqual(c["blender_render_engine"],"CYCLES")
+        from scienceframe.project import load_scene
+        s=load_scene(p)
+        self.assertTrue(callable(s.blender_setup))
+        self.assertTrue(callable(s.blender_frame))
     def test_caption_text_preserved(self):
         t="电子向前运动，受到的磁力始终与速度垂直。";self.assertEqual("".join(chunks(t)),t)
         self.assertEqual(wrap(t).replace(r"\N",""),t);self.assertEqual(ass_time(60),"0:01:00.00")

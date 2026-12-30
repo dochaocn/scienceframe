@@ -1,0 +1,32 @@
+{
+  "id": "blender-native-demo",
+  "title": "为什么磁场能让电子转弯，却不能改变它的速率？",
+  "description": "原生 bpy 建模与可复用 SF Blender 棚拍的洛伦兹力短示例。",
+  "output_name": "demo",
+  "bgm": "../../assets/music/periodic.mp3",
+  "cover_cue": "circular",
+  "cues": [
+    {
+      "id": "perpendicular",
+      "heading": "磁力与速度垂直",
+      "narration": "看这颗电子。青色箭头是瞬时速度，黄色箭头是磁力。匀强静磁场竖直向上，磁力始终指向圆心。",
+      "details": [
+        "磁场 B 向上 · 电子带负电",
+        "青：速度 v　金：磁力 F",
+        "理想情况 E = 0"
+      ],
+      "duration": 8
+    },
+    {
+      "id": "circular",
+      "heading": "方向改变，速率不变",
+      "narration": "速度方向不断转动，磁力始终垂直于速度。垂直的力不做功，所以电子动能不变、速率不变。",
+      "details": [
+        "F = q v × B",
+        "F · v = 0",
+        "磁力不做功 → 动能不变"
+      ],
+      "duration": 8
+    }
+  ]
+}

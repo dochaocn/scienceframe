@@ -147,11 +147,16 @@ def choose_font():
     raise RuntimeError("Please install Noto Sans CJK SC or set SCIENCEFRAME_FONT")
 
 def cover(p,cfg,t):
-    from .renderer import Studio
-    scene=load_scene(p);studio=Studio(1200,1600,cfg["msaa"],cfg["backend"])
     idx=cfg.get("cover_cue",cfg["cues"][0]["id"])
     row=next(r for r in t["rows"] if r["id"]==idx);n=row["end_frame"]-row["start_frame"];k=round((n-1)*cfg.get("cover_progress",.40))
-    im=studio.image(scene,row,k,n);d=ImageDraw.Draw(im)
+    if cfg["engine"]=="blender":
+        from .blender_backend import render_jobs
+        raw=p/".work"/"cover-blender.png";raw.parent.mkdir(exist_ok=True)
+        render_jobs(p,cfg,t,[(row["start_frame"]+k,raw)],1200,1600);im=Image.open(raw).convert("RGB")
+    else:
+        from .renderer import Studio
+        scene=load_scene(p);studio=Studio(1200,1600,cfg["msaa"],cfg["backend"]);im=studio.image(scene,row,k,n)
+    d=ImageDraw.Draw(im)
     fontpath=choose_font();size=79
     def fit(sz):
         f=ImageFont.truetype(fontpath,sz);lines=[];b=""
@@ -182,18 +187,24 @@ def validate(p,cfg,t):
     return result
 
 def preview(p,cfg,t):
-    from .renderer import Studio
-    scene=load_scene(p);studio=Studio(cfg["width"],cfg["height"],cfg["msaa"],cfg["backend"])
-    q=p/".work"/"preview";q.mkdir(parents=True,exist_ok=True);ims=[]
+    q=p/".work"/"preview";q.mkdir(parents=True,exist_ok=True);ims=[];jobs=[]
     for i,row in enumerate(t["rows"]):
         n=row["end_frame"]-row["start_frame"]
         for j,frac in enumerate([.10,.5,.9] if i else [.5]):
-            frame=row["start_frame"]+round((n-1)*frac);k=frame-row["start_frame"]
-            f=q/f"{i:02}-{j}-raw.png";studio.image(scene,row,k,n).save(f)
-            cap=q/f"{i:02}-{j}.png"
-            env=os.environ.copy();env.setdefault("XDG_CACHE_HOME",str(p/".work"/"cache"))
-            run(["ffmpeg","-v","error","-y","-i",f,"-vf",f"setpts=PTS+{frame/cfg['fps']:.8f}/TB,ass=captions.ass","-frames:v","1",cap],cwd=p,env=env)
-            ims.append((cap,frame))
+            frame=row["start_frame"]+round((n-1)*frac)
+            jobs.append((frame,q/f"{i:02}-{j}-raw.png",q/f"{i:02}-{j}.png"))
+    if cfg["engine"]=="blender":
+        from .blender_backend import render_jobs
+        render_jobs(p,cfg,t,[(k,f) for k,f,_ in jobs])
+    else:
+        from .renderer import Studio
+        scene=load_scene(p);studio=Studio(cfg["width"],cfg["height"],cfg["msaa"],cfg["backend"])
+        for frame,f,_ in jobs:
+            row,k,n=find_frame(t,frame);studio.image(scene,row,k,n).save(f)
+    for frame,f,cap in jobs:
+        env=os.environ.copy();env.setdefault("XDG_CACHE_HOME",str(p/".work"/"cache"))
+        run(["ffmpeg","-v","error","-y","-i",f,"-vf",f"setpts=PTS+{frame/cfg['fps']:.8f}/TB,ass=captions.ass","-frames:v","1",cap],cwd=p,env=env)
+        ims.append((cap,frame))
     sheet(ims,q/"contact.jpg")
     print(q/"contact.jpg")
     return q/"contact.jpg"
@@ -206,6 +217,14 @@ def sheet(ims,path):
     out.save(path,quality=92)
 
 def render_segment(p,cfg,t,start,end,out):
+    if cfg["engine"]=="blender":
+        import tempfile
+        from .blender_backend import render_jobs
+        with tempfile.TemporaryDirectory(prefix="sf-blender-frames-",dir=out.parent) as tmp:
+            folder=Path(tmp);jobs=[(k,folder/f"{k-start:06}.png") for k in range(start,end)]
+            render_jobs(p,cfg,t,jobs)
+            run(["ffmpeg","-v","error","-y","-framerate",cfg["fps"],"-i",folder/"%06d.png","-frames:v",end-start,"-c:v","libx264","-preset","veryfast","-crf","6","-pix_fmt","yuv420p","-movflags","+faststart",out])
+        return
     from .renderer import Studio
     scene=load_scene(p);studio=Studio(cfg["width"],cfg["height"],cfg["msaa"],cfg["backend"]);frames=cfg["fps"]
     command=["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{cfg['width']}x{cfg['height']}","-r",str(frames),"-i","-","-vf","vflip","-c:v","libx264","-threads",str(os.environ.get("SCIENCEFRAME_ENCODE_THREADS","2")),"-preset","veryfast","-crf","6","-pix_fmt","yuv420p","-movflags","+faststart",str(out)]
