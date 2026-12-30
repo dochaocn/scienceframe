@@ -33,4 +33,4 @@ class Episode:
 
 ## Manifest
 `title` 与封面/片头共用；`cues` 是有序镜头，每个包含 id/heading/narration/details，必要时 `tts_text` 独立读法、`labels: [{"text":...,"pos":[x,y]}]`（ASS标准分辨率1080×1920）。`duration` 仅供 silent 测试；正式帧数由实测 TTS 决定。
-`scene_assets` 置为 scene.py 依赖的本地文件列表，确保这些素材变化使断点失效。尺寸、声音、crf、bgm等可覆盖默认配置，但未经用户要求不改变默认标准。
+`scene_assets` 置为 scene.py 依赖的本地文件列表，确保这些素材变化使断点失效。默认发布编码 crf:18；需高画质母版时显式设置 crf:8。尺寸、声音、crf、bgm等可覆盖默认配置，但未经用户要求不改变默认标准。

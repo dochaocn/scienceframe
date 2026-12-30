@@ -34,6 +34,15 @@ class CoreTests(unittest.TestCase):
         s=load_scene(p)
         self.assertTrue(callable(s.blender_setup))
         self.assertTrue(callable(s.blender_frame))
+    def test_default_publication_crf_and_master_override(self):
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td)/"project.json"
+            project={"id":"quality","title":"质量","cues":[{"id":"x","narration":"测试"}]}
+            p.write_text(json.dumps(project))
+            self.assertEqual(read_project(p.parent)[1]["crf"],18)
+            project["crf"]=8
+            p.write_text(json.dumps(project))
+            self.assertEqual(read_project(p.parent)[1]["crf"],8)
     def test_caption_text_preserved(self):
         t="电子向前运动，受到的磁力始终与速度垂直。";self.assertEqual("".join(chunks(t)),t)
         self.assertEqual(wrap(t).replace(r"\N",""),t);self.assertEqual(ass_time(60),"0:01:00.00")

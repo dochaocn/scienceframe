@@ -24,3 +24,6 @@ Mac Apple M1 Pro，Blender 5.3.1，Python 3.12，ModernGL 5.13 / OpenGL 4.1 Meta
 
 ## 组件沉淀规范与学科隔离回归（2026-12-30）
 新增 COMPONENT_STANDARD.md、COMPONENT_CATALOG.md 和每集组件沉淀记录；五学科技能和 Agent 入口统一指向规范。新增 4 项静态架构测试（绝对/相对 import 识别、公共核心/学科依赖隔离、课题 import 与所属学科一致、制作入口和目录）。40 项完整测试（含真实 Blender/ModernGL 与原生 Eevee）通过。此轮不改渲染器、模型/音频或既有课片；组件价值判断与科学/视觉验收仍由 Agent 按规范执行。
+
+## 发布默认编码调整（2026-12-30）
+默认 CRF18，显式 CRF8 可保留高画质母版；分辨率、帧率、建模渲染、gradfun、tune grain、字幕和音轨规格不变。两部正式机械科普发布版实测 140→42.0 MB、202.8→59.9 MB（十进制），各减约70%，全片解码、规格和音频码流一致，全片 SSIM 均约0.997。47 项测试通过。

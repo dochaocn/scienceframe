@@ -34,6 +34,10 @@
 |---|---|---|---|
 | scienceframe.domains.engineering | SpurGear、GearPair、polygons_overlap | 民用教学外啮合直齿轮轮廓、同模数齿数比及相位；非加工、强度或安全认证 | tests/test_engineering.py |
 | scienceframe.domains.engineering.models | gear_body、GearModel | 实体齿轮、轴毂、节圆、旋转标记；教学间隙 | examples/engineering/spur-gear-ratio |
+| scienceframe.domains.engineering.engine_cycle | SliderCrank、CylinderState、cycle_state、FIRING_ORDER | 曲柄连杆几何、理想四冲程720°、常见直列四缸1-3-4-2相位及气门状态；尺寸不是发动机设计数据 | tests/test_engine_cycle.py、episodes/inline-four-engine |
+| scienceframe.domains.engineering.engine_models | EngineCylinder、InlineFourModel、TimingRatioModel | 原生剖视活塞、连杆、曲轴、气门、气体标记、飞轮和正时轮；教学模型非燃烧/流体/制造仿真 | episodes/inline-four-engine/REVIEW.md；真实预览及全帧数值校验 |
+| scienceframe.domains.engineering.transmission | TransmissionState、steady_state、upshift_state、speed_mismatch | 两轴双示例前进挡常啮合、低高挡理想速比、空挡、连续示意摩擦同步和接合；非力学动力学/实车维修设计 | tests/test_manual_transmission.py、episodes/manual-transmission/REVIEW.md |
+| scienceframe.domains.engineering.transmission_models | bored_spur_gear、FreeGearModel、SynchronizerModel、ConstantMeshModel、FrictionClutchModel、ReverseIdlerModel | 原生有内孔齿轮、自由轮、花键接合套、两轴常啮合、离合器及惰轮；教学剖视与尺寸，不代表实际加工/摩擦模型 | episodes/manual-transmission/REVIEW.md；实际 Blender/ModernGL 预览及全帧检查 |
 
 ## 天文
 | 模块 | 组件/能力 | 参数与边界 | 验证入口 |

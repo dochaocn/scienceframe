@@ -3,7 +3,7 @@ import json,math,hashlib,importlib.util,sys
 from pathlib import Path
 from .domains import DOMAINS
 
-DEFAULTS={"domain":"physics","width":1080,"height":1920,"fps":24,"msaa":4,"crf":8,"tts_voice":"zh-CN-YunjianNeural","tts_rate":"+5%","bgm_volume":.7,"voice_gain_db":1,"pause":.30,"tail_pause":.70,"title_seconds":2.2,"segment_frames":240,"backend":"auto","engine":"hybrid","blender_samples":64,"blender_device":"CPU","blender_render_engine":"CYCLES"}
+DEFAULTS={"domain":"physics","width":1080,"height":1920,"fps":24,"msaa":4,"crf":18,"tts_voice":"zh-CN-YunjianNeural","tts_rate":"+5%","bgm_volume":.7,"voice_gain_db":1,"pause":.30,"tail_pause":.70,"title_seconds":2.2,"segment_frames":240,"backend":"auto","engine":"hybrid","blender_samples":64,"blender_device":"CPU","blender_render_engine":"CYCLES"}
 def read_project(directory):
     p=Path(directory).resolve();d=json.loads((p/"project.json").read_text())
     for k in ("title","id","cues"):

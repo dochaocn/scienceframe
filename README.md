@@ -68,6 +68,9 @@ python -m scienceframe verify examples/physics/lorentz-force
 ## 组件沉淀
 每次新制作由 Agent 主动检索公共与本学科组件、抽取有复用价值的新能力、独立测试、实际预览、更新目录和复核记录；不需要用户逐集提醒。学科组件隔离，仅共享无学科语义的公共基础。见 [沉淀规范](docs/COMPONENT_STANDARD.md) 和 [组件目录](docs/COMPONENT_CATALOG.md)。
 
+## 输出编码
+正式成片默认 H.264 CRF18，保持原生1080×1920/24fps、字幕与声音规格；需要高画质母版可以在 project.json 中显式填写 `"crf": 8`。已有成片无需重新建模，可从原始渲染分段和既有音轨直接重新编码发布版。
+
 ## 新课题
 ```bash
 python -m scienceframe new episodes/another-topic --domain physics --title "新的科普问题？"
