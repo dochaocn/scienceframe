@@ -1,6 +1,6 @@
 # ScienceFrame (SF)
 **面向 AI Agent 的独立高精度三维科普制作框架。**  
-不是一个预制视频，也不是仅靠提示词生成视频的模型。ScienceFrame 把已确认的画面、材质、三维建模、配音与验收规范固化为源代码和文档。新模型只需设计新主题、科学分镜与具体三维行为，复用统一生产基础。v0.3 默认 Blender 原生自动建模 + ModernGL 高速渲染。AI Agent 自动编写和执行 bpy 脚本，用户无需参与建模。保留 Blender 原生高画质模式及旧版直接 ModernGL 模式。
+不是一个预制视频，也不是仅靠提示词生成视频的模型。ScienceFrame 把已确认的画面、材质、三维建模、配音与验收规范固化为源代码和文档。新模型只需设计新主题、科学分镜与具体三维行为，复用统一生产基础。v0.4 默认 Blender 原生自动建模 + ModernGL 高速渲染。AI Agent 自动编写和执行 bpy 脚本，用户无需参与建模。保留 Blender 原生高画质模式及旧版直接 ModernGL 模式。
 
 ## 目录
 ```
@@ -59,7 +59,7 @@ python -m scienceframe verify examples/blender-native-demo
 如离线，请提供每段对应 id 名的 WAV（`prepare --voice-dir /path/to/wavs`）；`--silent` 仅用于无声测试，不是正式配音成片。
 
 ## 学科支持
-运行 python -m scienceframe domains 查看学科、技能和示例。现有物理使用公共组件；数学提供有限圆柱完整斜截线解析与原生 Blender 场景；化学提供分子图、球棍模型、整数计量及元素/电荷守恒；工程提供普通齿轮教学模型、节圆传动比、相位与轮廓碰撞检查。每个学科逐步新增有科学验收的可运行组件，默认共用 hybrid 渲染。用 --domain 选择学科，AI 需先读相应 SKILL.md。
+运行 python -m scienceframe domains 查看学科、技能和示例。现有物理使用公共组件；数学提供有限圆柱完整斜截线解析与原生 Blender 场景；化学提供分子图、球棍模型、整数计量及元素/电荷守恒；工程提供普通齿轮教学模型、节圆传动比、相位与轮廓碰撞检查；天文提供理想椭圆轨道、开普勒时间求值、等面积与天体组件。每个学科逐步新增有科学验收的可运行组件，默认共用 hybrid 渲染。用 --domain 选择学科，AI 需先读相应 SKILL.md。
 
 ## 新课题
 ```bash

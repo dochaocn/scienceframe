@@ -1,0 +1,12 @@
+{
+ "id":"kepler-areas",
+ "domain":"astronomy",
+ "title":"行星靠近太阳时，为什么会跑得更快？",
+ "engine":"hybrid",
+ "bgm":"../../../assets/music/periodic.mp3",
+ "cover_cue":"areas",
+ "cues":[
+  {"id":"motion","heading":"速度为什么变化？","narration":"行星绕太阳沿椭圆运动。靠近太阳的过程中，引力做正功，重力势能降低，动能增加，速度变大。远离时则相反。","details":["理想两体椭圆，太阳位于焦点","示意偏心率 e = 0.55","天体大小、时间非真实尺度"],"duration":6},
+  {"id":"areas","heading":"同样的时间，同样的面积","narration":"引力始终沿日星连线，对太阳的力矩为零，所以角动量守恒。金色和青色区域对应同样长的时间，扫过面积相等。近处半径短，轨道弧更长。","details":["金色：近日点附近　青色：远日点附近","Δt 相同 → ΔA 相同","dA/dt = |r × v|/2","近日点速度约为远日点的3.44倍"],"duration":6}
+ ]
+}

@@ -1,3 +1,19 @@
+# ScienceFrame v0.4.0 多学科扩展验收
+2026-12-30。物理保留既有组件和示例；数学、化学、工程、天文依次独立开发、验收、提交。五个学科共用原生 bpy → ModernGL hybrid；保留 Blender 原生和旧直接 GL 模式。
+
+| 学科 | 真实运行的示例 | 分辨率/帧数 | 构建用时 |
+|---|---|---|---|
+| 数学 | examples/mathematics/cylinder-section | 1080×1920 / 342帧，14.25秒 | 27.10s |
+| 化学 | examples/chemistry/methane-conservation | 1080×1920 / 366帧，15.25秒 | 32.05s |
+| 工程 | examples/engineering/spur-gear-ratio | 1080×1920 / 354帧，14.75秒 | 55.18s |
+| 天文 | examples/astronomy/kepler-areas | 1080×1920 / 366帧，15.25秒 | 34.55s |
+
+- Mac Blender 5.3.1、Apple M1 Pro、ModernGL 5.13 / OpenGL 4.1、4×MSAA、FFmpeg。每个新增独立示例 prepare --silent、专项 validate、实际预览、build --no-bgm、H.264/AAC、24fps、全解码、7处成片关键帧与1200×1600封面检查通过。具体数值、模型条件与边界见各示例 REVIEW.md。
+- 最终 SCIENCEFRAME_TEST_HYBRID=1 python -m unittest discover -s tests -v：31 项测试通过，包含四学科科学数值、五学科注册/技能路径/new CLI、既有几何/字幕/真实混合后端测试和原生备选。
+- 四个示例是技术验证，不是发布用完整讲解；无声测试没有重生成或听审 TTS/BGM，也未验证其他复杂题目及不同电脑的表现。不把数值模型与实际实验/制造/星历混淆。任何新主题仍须独立实现科学与视觉专项验收。
+
+---
+
 # ScienceFrame v0.3.0 混合渲染升级验收记录
 2026-12-30。用户选择 Blender 建模 + ModernGL 渲染作为新课题默认路线；Blender Cycles/Eevee 原生高画质与显式旧版 ModernGL 模式均保留。
 
