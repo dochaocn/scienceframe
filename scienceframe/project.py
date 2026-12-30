@@ -2,7 +2,7 @@
 import json,math,hashlib,importlib.util,sys
 from pathlib import Path
 
-DEFAULTS={"width":1080,"height":1920,"fps":24,"msaa":4,"crf":8,"tts_voice":"zh-CN-YunjianNeural","tts_rate":"+5%","bgm_volume":.7,"voice_gain_db":1,"pause":.30,"tail_pause":.70,"title_seconds":2.2,"segment_frames":240,"backend":"auto","engine":"blender","blender_samples":64,"blender_device":"CPU","blender_render_engine":"CYCLES"}
+DEFAULTS={"width":1080,"height":1920,"fps":24,"msaa":4,"crf":8,"tts_voice":"zh-CN-YunjianNeural","tts_rate":"+5%","bgm_volume":.7,"voice_gain_db":1,"pause":.30,"tail_pause":.70,"title_seconds":2.2,"segment_frames":240,"backend":"auto","engine":"hybrid","blender_samples":64,"blender_device":"CPU","blender_render_engine":"CYCLES"}
 def read_project(directory):
     p=Path(directory).resolve();d=json.loads((p/"project.json").read_text())
     for k in ("title","id","cues"):
@@ -17,8 +17,8 @@ def read_project(directory):
     for k in ("width","height","fps","msaa","crf","segment_frames"):
         if not isinstance(cfg[k],int):raise ValueError(f"{k} must be integer")
     if cfg["width"]%2 or cfg["height"]%2 or min(cfg["width"],cfg["height"],cfg["fps"],cfg["segment_frames"])<=0:raise ValueError("invalid video specification")
-    if cfg["engine"] not in ("blender","moderngl"):raise ValueError("unsupported renderer")
-    if cfg["blender_render_engine"] not in ("CYCLES","BLENDER_EEVEE_NEXT"):raise ValueError("unsupported Blender renderer")
+    if cfg["engine"] not in ("hybrid","blender","moderngl"):raise ValueError("unsupported renderer")
+    if cfg["blender_render_engine"] not in ("CYCLES","BLENDER_EEVEE_NEXT","BLENDER_EEVEE"):raise ValueError("unsupported Blender renderer")
     if not isinstance(cfg["blender_samples"],int) or cfg["blender_samples"]<1:raise ValueError("invalid Blender sample count")
     if cfg["bgm_volume"]<0:raise ValueError("invalid bgm volume")
     return p,cfg

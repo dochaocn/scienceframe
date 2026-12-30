@@ -1,7 +1,7 @@
 {
   "id": "blender-native-demo",
   "title": "为什么磁场能让电子转弯，却不能改变它的速率？",
-  "description": "原生 bpy 建模与可复用 SF Blender 棚拍的洛伦兹力短示例。",
+  "description": "原生 bpy 建模，默认由 ModernGL 渲染的洛伦兹力短示例；亦可切换 Blender 原生渲染。",
   "output_name": "demo",
   "bgm": "../../assets/music/periodic.mp3",
   "cover_cue": "circular",

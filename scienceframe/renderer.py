@@ -74,6 +74,11 @@ float glow=exp(-dot(p,p)*3.2);frag=vec4(mix(vec3(.043,.068,.110),vec3(.105,.177,
         self.ctx.viewport=(x,self.height-y-h,w,h)
         self._mat('u_vp',camera.projection((x,y,w,h)))
         self.program['u_eye']=camera.eye
+    def camera_matrix(self,view_projection,eye):
+        """Use Blender's evaluated camera projection for the full output canvas."""
+        self.ctx.viewport=(0,0,self.width,self.height)
+        self._mat('u_vp',np.asarray(view_projection,dtype='f4'))
+        self.program['u_eye']=tuple(eye)
     def _gpu(self,mesh):
         if mesh in self.cache:self.cache.move_to_end(mesh);return self.cache[mesh][0]
         v=self.ctx.buffer(mesh.vertices.tobytes());i=self.ctx.buffer(mesh.indices.tobytes())

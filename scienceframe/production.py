@@ -149,9 +149,12 @@ def choose_font():
 def cover(p,cfg,t):
     idx=cfg.get("cover_cue",cfg["cues"][0]["id"])
     row=next(r for r in t["rows"] if r["id"]==idx);n=row["end_frame"]-row["start_frame"];k=round((n-1)*cfg.get("cover_progress",.40))
-    if cfg["engine"]=="blender":
-        from .blender_backend import render_jobs
-        raw=p/".work"/"cover-blender.png";raw.parent.mkdir(exist_ok=True)
+    if cfg["engine"] in ("hybrid","blender"):
+        if cfg["engine"]=="hybrid":
+            from .hybrid_backend import render_jobs
+        else:
+            from .blender_backend import render_jobs
+        raw=p/".work"/("cover-"+cfg["engine"]+".png");raw.parent.mkdir(exist_ok=True)
         render_jobs(p,cfg,t,[(row["start_frame"]+k,raw)],1200,1600);im=Image.open(raw).convert("RGB")
     else:
         from .renderer import Studio
@@ -193,8 +196,11 @@ def preview(p,cfg,t):
         for j,frac in enumerate([.10,.5,.9] if i else [.5]):
             frame=row["start_frame"]+round((n-1)*frac)
             jobs.append((frame,q/f"{i:02}-{j}-raw.png",q/f"{i:02}-{j}.png"))
-    if cfg["engine"]=="blender":
-        from .blender_backend import render_jobs
+    if cfg["engine"] in ("hybrid","blender"):
+        if cfg["engine"]=="hybrid":
+            from .hybrid_backend import render_jobs
+        else:
+            from .blender_backend import render_jobs
         render_jobs(p,cfg,t,[(k,f) for k,f,_ in jobs])
     else:
         from .renderer import Studio
@@ -225,17 +231,32 @@ def render_segment(p,cfg,t,start,end,out):
             render_jobs(p,cfg,t,jobs)
             run(["ffmpeg","-v","error","-y","-framerate",cfg["fps"],"-i",folder/"%06d.png","-frames:v",end-start,"-c:v","libx264","-preset","veryfast","-crf","6","-pix_fmt","yuv420p","-movflags","+faststart",out])
         return
-    from .renderer import Studio
-    scene=load_scene(p);studio=Studio(cfg["width"],cfg["height"],cfg["msaa"],cfg["backend"]);frames=cfg["fps"]
+    frames=cfg["fps"]
+    if cfg["engine"]=="hybrid":
+        from .hybrid_backend import iter_frames
+        pixels=iter_frames(p,cfg,t,range(start,end))
+    else:
+        from .renderer import Studio
+        scene=load_scene(p);studio=Studio(cfg["width"],cfg["height"],cfg["msaa"],cfg["backend"])
+        def legacy_pixels():
+            for k in range(start,end):
+                cue,local,n=find_frame(t,k)
+                yield studio.render(scene,cue,local,n)
+        pixels=legacy_pixels()
     command=["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{cfg['width']}x{cfg['height']}","-r",str(frames),"-i","-","-vf","vflip","-c:v","libx264","-threads",str(os.environ.get("SCIENCEFRAME_ENCODE_THREADS","2")),"-preset","veryfast","-crf","6","-pix_fmt","yuv420p","-movflags","+faststart",str(out)]
     pipe=subprocess.Popen(command,stdin=subprocess.PIPE)
     try:
-        for k in range(start,end):
-            cue,local,n=find_frame(t,k);pipe.stdin.write(studio.render(scene,cue,local,n))
-            if (k-start+1)%120==0:print(f"rendered {k+1}/{end}",flush=True)
-    finally:
+        count=0
+        for count,data in enumerate(pixels,1):
+            pipe.stdin.write(data)
+            if count%120==0:print(f"rendered {start+count}/{end}",flush=True)
+        if count!=end-start:raise RuntimeError("renderer frame count mismatch")
         pipe.stdin.close()
-    if pipe.wait():raise RuntimeError("segment encoder failed")
+        if pipe.wait():raise RuntimeError("segment encoder failed")
+    except BaseException:
+        pipe.kill();pipe.wait();raise
+    finally:
+        pixels.close()
 
 def build(p,cfg,t,no_bgm=False):
     validate(p,cfg,t);make_captions(p,cfg,t)
@@ -275,5 +296,5 @@ def verify(p,cfg,t,video=None):
             k=row["start_frame"]+round((n-1)*frac);f=qa/f"{k:07}.png"
             run(["ffmpeg","-v","error","-y","-ss",f"{k/cfg['fps']:.8f}","-i",video,"-frames:v","1",f]);ims.append((f,k))
     sheet(ims,qa/"final-contact.jpg")
-    out={"file":video.name,"size_bytes":video.stat().st_size,"width":v["width"],"height":v["height"],"fps":cfg["fps"],"frames":t["frames"],"duration":t["duration"],"bitrate":int(v.get("bit_rate",0)),"audio_mode":t["audio_mode"],"checks":checks,"sampled_keyframes":len(ims),"manual_review":"Required: inspect final-contact.jpg, full playback, physics, labels, TTS pronunciation, collisions. Automatic checks alone do not constitute editorial approval."}
+    out={"file":video.name,"size_bytes":video.stat().st_size,"width":v["width"],"height":v["height"],"fps":cfg["fps"],"frames":t["frames"],"duration":t["duration"],"bitrate":int(v.get("bit_rate",0)),"audio_mode":t["audio_mode"],"engine":cfg["engine"],"checks":checks,"sampled_keyframes":len(ims),"manual_review":"Required: inspect final-contact.jpg, full playback, physics, labels, TTS pronunciation, collisions. Automatic checks alone do not constitute editorial approval."}
     (p/"output"/"verification.json").write_text(json.dumps(out,ensure_ascii=False,indent=2));print(json.dumps(out,ensure_ascii=False,indent=2));return out

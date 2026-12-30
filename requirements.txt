@@ -2,3 +2,5 @@ numpy>=1.26,<3
 Pillow>=10
 edge-tts>=7,<8
 certifi
+moderngl>=5.12,<6
+glcontext>=3.0,<4

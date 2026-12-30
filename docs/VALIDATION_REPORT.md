@@ -1,3 +1,19 @@
+# ScienceFrame v0.3.0 混合渲染升级验收记录
+2026-12-30。用户选择 Blender 建模 + ModernGL 渲染作为新课题默认路线；Blender Cycles/Eevee 原生高画质与显式旧版 ModernGL 模式均保留。
+
+## 本次实测（Mac Apple M1 Pro）
+- Blender 5.3.1 / 内置 NumPy 2.3.4；外部 Python 3.12.13、ModernGL 5.13.0、OpenGL 4.1 Metal、4×MSAA、FFmpeg 8.0，doctor 通过三种模式。
+- 真实 Blender 集成测试：原生 UV 球、曲线、倒角和渲染专用修改器、每面材质、逐角单位法线、世界变换、同一静态网格去重、动态顶点变形、隐藏对象和相机投影中心通过；不支持的透明材质明确失败。两帧 ModernGL 实际图像发生有效变化；同源原生 Eevee 240×320 单帧渲染成功。
+- SCIENCEFRAME_TEST_HYBRID=1 python -m unittest discover -s tests -v：10 项测试通过（含上述真实集成案例及预期材质拒绝）。显式旧 ModernGL 用电容器旧接口实际生成240×320、4帧 H.264 短段。
+- 独立复制的原生 bpy 洛伦兹力短示例：prepare --silent、validate（三项科学/间距）、preview（7帧实际带字幕）、build --no-bgm --preview-reviewed 均通过。最终完整 1080×1920、24fps、462帧、19.250秒，H.264/AAC48k双声道，5,334,774字节；全解码、7帧实际成片目检及1200×1600封面通过。正式构建耗时30.22秒（含 Blender 建模求值和导出、ModernGL 渲染、编码、合成和验收），不是此前单独 ModernGL 电容器对照的耗时。
+- 本轮只更改渲染桥接和工程规范；配音、字幕、固定音乐配置0.7、输出规格、断点机制保持。测试产物与依赖不入 Git，未覆盖历史课片。
+
+## 边界与未验证
+- 混合渲染使用 Blender evaluated 几何、法线、对象/相机矩阵和常量 PBR 输入，使用 SF 公共 GL 棚拍 shader（并非复制 Blender 光照、色调和全部节点材质）。复杂节点/纹理、透明折射、体积及全景必须显式选择原生 Blender；未验证所有 Blender 修改器、实例、复杂场景及渲染专用程序化效果。
+- 本轮在 macOS 实测；Linux 混合路径、高复杂度长片性能、新课题真实 TTS/BGM 尚未实测。该无声技术示例不是正式科普课或完整内容验收。
+
+---
+
 # ScienceFrame v0.2.0 Blender 升级验收记录
 2026-12-30。本版新课题默认由 AI Agent 编写 bpy 脚本完成三维建模和 Cycles 渲染，不需要用户手动建模；旧 ModernGL 仍可显式选择。
 

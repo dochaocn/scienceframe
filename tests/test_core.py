@@ -25,10 +25,10 @@ class CoreTests(unittest.TestCase):
         t={"frames":4,"rows":[{"start_frame":0,"end_frame":2,"id":"a"},{"start_frame":2,"end_frame":4,"id":"b"}]}
         self.assertEqual(find_frame(t,2)[0]["id"],"b");self.assertEqual(find_frame(t,3)[1:],(1,2))
         with self.assertRaises(ValueError):find_frame(t,4)
-    def test_blender_default_and_native_import(self):
+    def test_hybrid_default_and_native_import(self):
         from scienceframe import blender_components
         p,c=read_project(Path(__file__).resolve().parents[1]/"examples/blender-native-demo")
-        self.assertEqual(c["engine"],"blender")
+        self.assertEqual(c["engine"],"hybrid")
         self.assertEqual(c["blender_render_engine"],"CYCLES")
         from scienceframe.project import load_scene
         s=load_scene(p)
