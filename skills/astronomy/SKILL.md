@@ -9,3 +9,5 @@ description: 用 SF 制作天体结构、行星运行、引力与椭圆轨道等
 - astronomy.models.OrbitModel 以 Blender 球体和真实曲线创建天体、轨道、径向线；sector_model 用等时间求值的轨道弧面而不是手画等面积三角形。复杂真实纹理、体积太阳、黑洞光线传播需另行建模，选原生 Blender 并核查科学算法。
 - 示例 examples/astronomy/kepler-areas：重力势能与动能转化、角动量守恒、同时间的近日/远日扇形面积。校验 Kepler 方程、椭圆位置、能量角动量、等面积误差和中心天体间隙。
 - 不同天文主题必须以与文案同源的科学量驱动动画；不要把轨道线、透视投影当真实大小或天体表面。遵循 SF 公共制作与科学复核。
+
+每集执行 docs/COMPONENT_STANDARD.md：先查 docs/COMPONENT_CATALOG.md 的公共与本学科条目，抽取可复用新增能力并验收登记；仅依赖本学科和公共核心。

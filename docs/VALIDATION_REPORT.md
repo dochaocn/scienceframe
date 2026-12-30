@@ -21,3 +21,6 @@ Mac Apple M1 Pro，Blender 5.3.1，Python 3.12，ModernGL 5.13 / OpenGL 4.1 Meta
 - 默认 hybrid：Blender 原生求值后的几何、逐角法线、材质与相机变换交给 ModernGL。常量 PBR 输入保留，GL 公共棚拍 shader 不与 Blender 原生布光、色调逐像素等同。复杂节点/纹理、透明折射、体积需选择原生 Blender 渲染。
 - 公共 TTS、字幕、固定背景音乐0.7、CRF8 编码、断点与成品检查仍保留。本轮未重新生成或听审 TTS/BGM，未进行整片编辑审核。Linux 混合路径、复杂新主题及长片性能还需按具体项目验证。
 - 新题目必须单独设计科学论证、讲解和场景并完成专项验收；不得将本报告视为其他科普视频的物理或画质保证。
+
+## 组件沉淀规范与学科隔离回归（2026-12-30）
+新增 COMPONENT_STANDARD.md、COMPONENT_CATALOG.md 和每集组件沉淀记录；五学科技能和 Agent 入口统一指向规范。新增 4 项静态架构测试（绝对/相对 import 识别、公共核心/学科依赖隔离、课题 import 与所属学科一致、制作入口和目录）。40 项完整测试（含真实 Blender/ModernGL 与原生 Eevee）通过。此轮不改渲染器、模型/音频或既有课片；组件价值判断与科学/视觉验收仍由 Agent 按规范执行。

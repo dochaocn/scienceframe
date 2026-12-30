@@ -10,7 +10,9 @@ scienceframe/domains/        # 专属数学/科学计算及 Blender 模型
 docs/PRODUCTION_STANDARD.md  # 制作技术、科学、穿模检查与交付规范
 docs/AGENT_PROMPT.md         # 新模型 / 新会话复用提示词
 docs/SCENE_API.md            # 项目配置和三维 API
-docs/REVIEW_TEMPLATE.md      # 每集科学/画面复核记录模板
+docs/REVIEW_TEMPLATE.md      # 每集科学/画面/组件沉淀复核模板
+docs/COMPONENT_STANDARD.md   # 每集强制组件沉淀与学科依赖边界
+docs/COMPONENT_CATALOG.md    # 公共及五学科现有组件目录
 scienceframe/                # 公共几何、组件、材质、真3D渲染、TTS/字幕/混音、CLI
 assets/music/periodic.mp3    # 所有者授权的 LF 原音乐，固定0.7
 examples/physics/            # 洛伦兹力、电容器，唯一规范入口
@@ -62,6 +64,9 @@ python -m scienceframe verify examples/physics/lorentz-force
 运行 python -m scienceframe domains 查看学科、技能和示例。物理专属器件、语义材料和科学函数统一归入 scienceframe/domains/physics；数学提供有限圆柱完整斜截线解析与原生 Blender 场景；化学提供分子图、球棍模型、整数计量及元素/电荷守恒；工程提供普通齿轮教学模型、节圆传动比、相位与轮廓碰撞检查；天文提供理想椭圆轨道、开普勒时间求值、等面积与天体组件。每个学科逐步新增有科学验收的可运行组件，默认共用 hybrid 渲染。用 --domain 选择学科，AI 需先读相应 SKILL.md。
 
 公共核心只提供无学科依赖的通用几何、材质、原生建模、渲染与视频合成。物理专属磁铁、极板、电池、电阻、场方向和粒子语义色标均由 physics 域实现。所有五学科示例遵循 examples/<domain>/<topic>/，空白模板独立保留；生成的字幕、时间轴、视频和音轨不跟踪。只支持基于 Blender 建模的 hybrid 和 blender 两种模式，旧直接参数化 GL 路线和历史课程摘录已移除。
+
+## 组件沉淀
+每次新制作由 Agent 主动检索公共与本学科组件、抽取有复用价值的新能力、独立测试、实际预览、更新目录和复核记录；不需要用户逐集提醒。学科组件隔离，仅共享无学科语义的公共基础。见 [沉淀规范](docs/COMPONENT_STANDARD.md) 和 [组件目录](docs/COMPONENT_CATALOG.md)。
 
 ## 新课题
 ```bash

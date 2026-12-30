@@ -10,3 +10,5 @@ description: 用 SF 创建分子结构、化学方程式、反应前后原子守
 - chemistry.models.MoleculeModel 使用 Blender 原生球体、单/双/三键杆、分子整体刚体组；明显区分元素颜色、键级和分子数。模型原子不重叠，键与对应原子接合是有意连接。
 - 示例 examples/chemistry/methane-conservation 使用配平的前后快照并保持同色标；不是燃烧反应轨迹。其他课题逐一补充文献、结构与守恒测试。
 - 遵循公共 prepare/validate/preview/build/verify 流程；默认 hybrid。透明电子云、复杂体积或材质需原生 Blender。
+
+每集执行 docs/COMPONENT_STANDARD.md：先查 docs/COMPONENT_CATALOG.md 的公共与本学科条目，抽取可复用新增能力并验收登记；仅依赖本学科和公共核心。
