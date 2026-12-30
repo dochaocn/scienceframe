@@ -21,7 +21,7 @@ class Episode:
 - 默认 engine: "hybrid"：Blender 后台运行 blender_setup / blender_frame，按批逐帧求值真实网格/曲线、修改器、角法线、材质 slot、对象 world matrix 和相机矩阵。同步常见渲染专用修改器开关、细分级别和曲线分辨率；网格以内容哈希去重、批次临时 NPZ + manifest，ModernGL 使用 4×MSAA、深度测试和 SF PBR 棚拍着色器，不调用 Blender 图像渲染。模型源在 scene.py，批次临时数据不提交 Git。
 - 混合模式的常量不透明 Principled BSDF 支持 base color、metallic、roughness、与 base color 同色的 emission，使用 studio.material(...)。材质纹理/链接节点、透明折射、独立发光色、体积等不能无损转换，导出会明确报错；此时选择 engine: "blender"，而不是悄悄降级。原生 Blender 支持完整材质图与自定义布光；GL 是统一快速棚拍效果，非像素级等同。
 - 高画质可选 engine: "blender"、blender_render_engine: "CYCLES"、blender_samples: 64、blender_device: "CPU"。GPU 可显式选 METAL/CUDA/OPTIX/HIP 等，经实机验证才启用；Eevee 可选 BLENDER_EEVEE_NEXT 或 BLENDER_EEVEE，依版本自动适配。仅支持上述两种基于 Blender 的模式。云端 Blender 无 OIDN 时应增加采样或使用官方完整版。
-- FFmpeg 合成、混音、字幕、3:4封面和验证完全沿用现有工具。
+- FFmpeg 合成、混音、字幕、3:4封面和验证完全沿用现有工具。竖屏自动发布安全区由 `scienceframe.publish_layout.composition_filter` 在 ASS 后应用，预览与正片共用。原生1080×1920 内框756×1344，偏移(120,228)；其他竖屏按比例偶数对齐。场景/@label 坐标仍使用原始全画幅，不提前缩小；横屏/方形及封面不执行。
 
 ## 公共几何与学科模块
 - 新课题必须实现 Episode.blender_setup(studio)、Episode.blender_frame(studio,cue,progress,local_frame,cue_frames)、Episode.validate(timeline)。不能用直接 ModernGL 渲染跳过 Blender。

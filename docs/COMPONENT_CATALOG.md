@@ -8,6 +8,7 @@
 | scienceframe.blender_components | finish、sphere、rounded_box、rod、wire | 原生 bpy 对象、中心/端点、半径、材料、闭合路径 | tests/test_hybrid.py；六个学科示例 |
 | scienceframe.renderer | Camera、Object3D、box、ball、rod、arrow、curve | 通用几何描述，正式 hybrid 经 Blender 求值；不是独立直接 GL 制作路线 | tests/test_core.py、tests/test_hybrid.py |
 | scienceframe.materials | Material、hexmat、STEEL、BRASS、COPPER、BASE、CERAMIC、RUBBER、STAGE、INLAY、PATH、通用颜色及 ACCENT_* | 通用 PBR 常量材质；复杂节点/透明选原生 Blender | tests/test_hybrid.py |
+| scienceframe.publish_layout | portrait_rect、safety_filter、composition_filter | 所有竖屏自动完整内容安全区尺寸和FFmpeg预览/正式合成；横屏/方形不改变，不影响源模型或单独封面 | tests/test_publish_layout.py、实际短片回归 |
 | scienceframe.domains.models | set_wire_points、set_rod_between、set_visible | 更新已有曲线、杆件和可见性；非零长度、固定控制点数 | 数学、天文、化学、工程示例 |
 
 ## 物理
@@ -38,6 +39,9 @@
 | scienceframe.domains.engineering.engine_models | EngineCylinder、InlineFourModel、TimingRatioModel | 原生剖视活塞、连杆、曲轴、气门、气体标记、飞轮和正时轮；教学模型非燃烧/流体/制造仿真 | episodes/inline-four-engine/REVIEW.md；真实预览及全帧数值校验 |
 | scienceframe.domains.engineering.transmission | TransmissionState、steady_state、upshift_state、speed_mismatch | 两轴双示例前进挡常啮合、低高挡理想速比、空挡、连续示意摩擦同步和接合；非力学动力学/实车维修设计 | tests/test_manual_transmission.py、episodes/manual-transmission/REVIEW.md |
 | scienceframe.domains.engineering.transmission_models | bored_spur_gear、FreeGearModel、SynchronizerModel、ConstantMeshModel、FrictionClutchModel、ReverseIdlerModel | 原生有内孔齿轮、自由轮、花键接合套、两轴常啮合、离合器及惰轮；教学剖视与尺寸，不代表实际加工/摩擦模型 | episodes/manual-transmission/REVIEW.md；实际 Blender/ModernGL 预览及全帧检查 |
+
+| scienceframe.domains.engineering.ct | Ellipse、projection、transmission、scan、reconstruct、attenuation_map | 理想单能平行束二维椭圆合成体模；解析路径积分、透射率、等角采集、简单及滤波反投影；非临床算法/设备设计 | tests/test_ct.py、episodes/ct-reconstruction/REVIEW.md |
+| scienceframe.domains.engineering.ct_models | GantryModel、annulus、gray_panel | 原生 Blender 教学机架与旋转源/探测器、检查床、灰度数据网格；尺寸非实际机型参数，灰度非临床 HU 窗宽窗位 | episodes/ct-reconstruction 实际混合预览与专项定量复核 |
 
 ## 天文
 | 模块 | 组件/能力 | 参数与边界 | 验证入口 |

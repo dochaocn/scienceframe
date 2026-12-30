@@ -25,7 +25,7 @@ tests/                      # 无声与数值/框架测试
 ```
 
 ## 环境
-Python 3.10+、NumPy、Pillow、ModernGL 5.12+ / glcontext 3+（OpenGL 3.3+、4×MSAA）、Blender 4.3+、FFmpeg（libx264、libass、gradfun）、Noto Sans CJK SC 中文字体。TTS 使用 Edge TTS，需网络。Blender 由 Python 自动后台运行，内置 bpy，无需安装 bpy 到外部 Python。默认混合模式仅由 Blender 创建/求值模型并导出几何，不调用 Blender 图像渲染；正式帧由 ModernGL 生成。Linux 可走 EGL，macOS 用系统 GL 驱动，实际用 doctor 与预览检查。
+Python 3.10+、NumPy、Pillow、ModernGL 5.12+ / glcontext 3+（OpenGL 3.3+、4×MSAA）、Blender 4.3+、FFmpeg（libx264、libass、gradfun、fillborders）、Noto Sans CJK SC 中文字体。TTS 使用 Edge TTS，需网络。Blender 由 Python 自动后台运行，内置 bpy，无需安装 bpy 到外部 Python。默认混合模式仅由 Blender 创建/求值模型并导出几何，不调用 Blender 图像渲染；正式帧由 ModernGL 生成。Linux 可走 EGL，macOS 用系统 GL 驱动，实际用 doctor 与预览检查。
 ```bash
 cd scienceframe
 python3 -m venv .venv
@@ -69,6 +69,8 @@ python -m scienceframe verify examples/physics/lorentz-force
 每次新制作由 Agent 主动检索公共与本学科组件、抽取有复用价值的新能力、独立测试、实际预览、更新目录和复核记录；不需要用户逐集提醒。学科组件隔离，仅共享无学科语义的公共基础。见 [沉淀规范](docs/COMPONENT_STANDARD.md) 和 [组件目录](docs/COMPONENT_CATALOG.md)。
 
 ## 输出编码
+竖屏正式成片及带字幕预览自动应用保守播放安全区（默认1080×1920内框756×1344，左120/右204/上228/下348px，连续背景延展）；防止常见播放端铺满手机屏幕时裁切或互动栏遮挡。不改变视频比例、帧率及音轨；横屏/方形、3:4封面不应用。实际效果需实机验证，场景不要重复缩放。
+
 正式成片默认 H.264 CRF18，保持原生1080×1920/24fps、字幕与声音规格；需要高画质母版可以在 project.json 中显式填写 `"crf": 8`。已有成片无需重新建模，可从原始渲染分段和既有音轨直接重新编码发布版。
 
 ## 新课题

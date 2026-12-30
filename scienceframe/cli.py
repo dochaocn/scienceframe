@@ -25,7 +25,7 @@ def main(argv=None):
         for exe in ("ffmpeg","ffprobe"):
             if not shutil.which(exe):raise SystemExit(f"Missing {exe}")
         filters=prod.run(["ffmpeg","-hide_banner","-filters"],capture_output=True,text=True).stdout
-        if not all(s in filters for s in ("gradfun","ass")):raise SystemExit("FFmpeg missing gradfun or libass")
+        if not all(s in filters for s in ("gradfun","ass","fillborders")):raise SystemExit("FFmpeg missing gradfun, libass or fillborders")
         if a.engine=="blender":
             from .blender_backend import doctor
             print(json.dumps({"python":sys.version.split()[0],"engine":"blender","blender":doctor(),"font":prod.choose_font(),"ffmpeg":shutil.which("ffmpeg")},ensure_ascii=False,indent=2));return

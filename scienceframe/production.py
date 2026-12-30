@@ -4,6 +4,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 from .project import read_project,read_timeline,find_frame,load_scene,fingerprint
+from .publish_layout import composition_filter
 RATE=48000
 ROOT=Path(__file__).resolve().parent.parent
 
@@ -199,7 +200,7 @@ def preview(p,cfg,t):
     render_jobs(p,cfg,t,[(k,f) for k,f,_ in jobs])
     for frame,f,cap in jobs:
         env=os.environ.copy();env.setdefault("XDG_CACHE_HOME",str(p/".work"/"cache"))
-        run(["ffmpeg","-v","error","-y","-i",f,"-vf",f"setpts=PTS+{frame/cfg['fps']:.8f}/TB,ass=captions.ass","-frames:v","1",cap],cwd=p,env=env)
+        run(["ffmpeg","-v","error","-y","-i",f,"-vf",composition_filter(cfg,preview_frame=frame),"-frames:v","1",cap],cwd=p,env=env)
         ims.append((cap,frame))
     sheet(ims,q/"contact.jpg")
     print(q/"contact.jpg")
@@ -259,7 +260,7 @@ def build(p,cfg,t,no_bgm=False):
     audio=mix(p,cfg,t,no_bgm=no_bgm);temp=out.with_suffix(".tmp.mp4")
     env=os.environ.copy();env.setdefault("XDG_CACHE_HOME",str(p/".work"/"cache"))
     # Relative ASS path with cwd avoids shell interpolation or special characters in path.
-    run(["ffmpeg","-v","error","-y","-i",raw,"-i",audio,"-map","0:v:0","-map","1:a:0","-vf","setpts=N/("+str(cfg['fps'])+"*TB),gradfun=strength=1.4:radius=32,ass=captions.ass","-filter_threads","3","-r",cfg["fps"],"-frames:v",t["frames"],"-c:v","libx264","-threads",os.environ.get("SCIENCEFRAME_FINAL_THREADS","4"),"-preset","fast","-tune","grain","-crf",cfg["crf"],"-pix_fmt","yuv420p","-color_primaries","bt709","-color_trc","bt709","-colorspace","bt709","-c:a","copy","-movflags","+faststart",temp],cwd=p,env=env)
+    run(["ffmpeg","-v","error","-y","-i",raw,"-i",audio,"-map","0:v:0","-map","1:a:0","-vf",composition_filter(cfg),"-filter_threads","3","-r",cfg["fps"],"-frames:v",t["frames"],"-c:v","libx264","-threads",os.environ.get("SCIENCEFRAME_FINAL_THREADS","4"),"-preset","fast","-tune","grain","-crf",cfg["crf"],"-pix_fmt","yuv420p","-color_primaries","bt709","-color_trc","bt709","-colorspace","bt709","-c:a","copy","-movflags","+faststart",temp],cwd=p,env=env)
     temp.replace(out);cover(p,cfg,t);verify(p,cfg,t,out)
     return out
 
