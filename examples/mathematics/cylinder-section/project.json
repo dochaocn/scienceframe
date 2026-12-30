@@ -1,0 +1,13 @@
+{
+  "id":"cylinder-section",
+  "domain":"mathematics",
+  "title":"为什么圆柱的斜截面是椭圆？",
+  "engine":"hybrid",
+  "bgm":"../../../assets/music/periodic.mp3",
+  "cover_cue":"tilt",
+  "cover_progress":0.95,
+  "cues":[
+    {"id":"circle","heading":"垂直截面","narration":"把圆柱的轴设为竖直方向。水平切面与侧壁相交，金色截线是一个圆，两条半轴都等于圆柱半径。","details":["x² + y² = R²","金色：截线　青绿：两条主轴"],"duration":5},
+    {"id":"tilt","heading":"斜切为什么拉长？","narration":"斜切时，水平投影仍然是半径不变的圆。但沿倾斜方向，平面内的距离被拉长；与它垂直的方向保持原长。两条互相垂直的半轴长度不同，所以截线是椭圆。","details":["截面 z = kx","长半轴 a = R√(1 + k²)","短半轴 b = R","要求切面不截断圆柱端盖"],"duration":6}
+  ]
+}

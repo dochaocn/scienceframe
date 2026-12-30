@@ -5,6 +5,8 @@
 ## 目录
 ```
 AGENTS.md                    # 所有制作 Agent 从这里开始
+skills/<domain>/SKILL.md     # 各学科制作技能
+scienceframe/domains/        # 专属数学/科学计算及 Blender 模型
 docs/PRODUCTION_STANDARD.md  # 制作技术、科学、穿模检查与交付规范
 docs/AGENT_PROMPT.md         # 新模型 / 新会话复用提示词
 docs/SCENE_API.md            # 项目配置和三维 API
@@ -56,9 +58,12 @@ python -m scienceframe verify examples/blender-native-demo
 正式生成：`examples/blender-native-demo/output/demo.mp4`、`cover-3x4.png`、`verification.json`，源目录有 captions.ass/SRT、timeline.json、voice.wav。默认 BGM 使用仓库内授权素材，使用 `--no-bgm` 可以无配乐。可运行例是短示范，而非完整4:50已交付的课程（完整课源码参照 references）。
 如离线，请提供每段对应 id 名的 WAV（`prepare --voice-dir /path/to/wavs`）；`--silent` 仅用于无声测试，不是正式配音成片。
 
+## 学科支持
+运行 python -m scienceframe domains 查看学科、技能和示例。现有物理使用公共组件；数学已提供有限圆柱完整斜截线解析模型及原生 Blender 场景。每个学科逐步新增有科学验收的可运行组件，默认共用 hybrid 渲染。用 --domain 选择学科，AI 需先读相应 SKILL.md。
+
 ## 新课题
 ```bash
-python -m scienceframe new episodes/another-topic --title "新的科普问题？"
+python -m scienceframe new episodes/another-topic --domain physics --title "新的科普问题？"
 # 按 AGENTS.md 修改新目录 project.json、scene.py，写专项校验
 python -m scienceframe prepare episodes/another-topic --tts
 python -m scienceframe preview episodes/another-topic
