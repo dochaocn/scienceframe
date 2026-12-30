@@ -1,0 +1,12 @@
+{
+ "id":"methane-conservation",
+ "domain":"chemistry",
+ "title":"化学反应中，原子会消失吗？",
+ "engine":"hybrid",
+ "bgm":"../../../assets/music/periodic.mp3",
+ "cover_cue":"after",
+ "cues":[
+  {"id":"before","heading":"反应前：一份配平方程","narration":"以甲烷完全燃烧为例，一分子甲烷与两分子氧气参加反应。灰色是碳，白色是氢，红色是氧。这里共有一个碳、四个氢、四个氧。","details":["CH₄ + 2O₂","C：1　H：4　O：4","球棍模型，比例仅示意"],"duration":6},
+  {"id":"after","heading":"反应后：同样的原子","narration":"产物是一分子二氧化碳和两分子水。数一数，碳、氢、氧的数目和反应前恰好相同。化学反应改变了原子的组合方式，并不凭空创造或消灭原子。","details":["CO₂ + 2H₂O","C：1　H：4　O：4","前后快照，不代表真实反应路径"],"duration":6}
+ ]
+}

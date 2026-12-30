@@ -59,7 +59,7 @@ python -m scienceframe verify examples/blender-native-demo
 如离线，请提供每段对应 id 名的 WAV（`prepare --voice-dir /path/to/wavs`）；`--silent` 仅用于无声测试，不是正式配音成片。
 
 ## 学科支持
-运行 python -m scienceframe domains 查看学科、技能和示例。现有物理使用公共组件；数学已提供有限圆柱完整斜截线解析模型及原生 Blender 场景。每个学科逐步新增有科学验收的可运行组件，默认共用 hybrid 渲染。用 --domain 选择学科，AI 需先读相应 SKILL.md。
+运行 python -m scienceframe domains 查看学科、技能和示例。现有物理使用公共组件；数学提供有限圆柱完整斜截线解析与原生 Blender 场景；化学提供分子图、球棍模型、整数计量及元素/电荷守恒。每个学科逐步新增有科学验收的可运行组件，默认共用 hybrid 渲染。用 --domain 选择学科，AI 需先读相应 SKILL.md。
 
 ## 新课题
 ```bash
