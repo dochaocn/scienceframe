@@ -1,0 +1,15 @@
+scatter alpha vs clustered nucleus 0.26928 ('Nearly head-on alpha nucleon 2', 'Nucleus bead 2', 2649)
+head-on energy alpha vs nucleus 0.27548 ('Head-on alpha energy nucleon 1', 'Energy nucleus bead 2', 3295)
+diffuse alpha vs density markers 0.14834 ('Diffuse incoming alpha nucleon 2.002', 'Volume positive density sample.022', 1194)
+Microscope optical body min radial distance 3.6 clearance 0.25
+Microscope optical body.001 min radial distance 3.97181 clearance 0.62181
+Microscope optical body.002 min radial distance 3.46 clearance 0.11
+Microscope pedestal min radial distance 3.71936 clearance 0.36936
+Rare line -1.5 2.2 3D clearance 1.4175 projected clearance 1.3481
+Rare line -0.8 3.2 3D clearance 0.6964 projected clearance 0.1768
+Rare line 0.85 3.55 3D clearance 0.9356 projected clearance 0.9343
+Rare line 1.65 2.7 3D clearance 1.455 projected clearance 1.028
+Rare line 0.4 1.75 3D clearance 0.9256 projected clearance 0.1456
+Rare line -0.45 3.85 3D clearance 0.9444 projected clearance 0.1065
+Rare line 0.25 2.1 3D clearance 0.5453 projected clearance 0.0441
+All checked clearances positive.

@@ -1,0 +1,8 @@
+{
+ "id":"new-episode",
+ "title":"待填写科学问题",
+ "bgm":"../../assets/music/periodic.mp3",
+ "cues":[
+   {"id":"phenomenon","heading":"观察现象","narration":"请替换成真实而清楚的科学讲解。","duration":5,"details":["请填写必要前提或视觉图例"]}
+ ]
+}
