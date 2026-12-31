@@ -34,3 +34,37 @@ def sector_model(studio,orbit,start,end,focus=(0,0,0),material=m.CYAN,n=257):
     outline=bc.wire(studio,[o,*arc,o],.012,material,"swept area boundary")
     ends=[bc.sphere(studio,p,.073,m.WHITE,"interval endpoint") for p in (arc[0],arc[-1])]
     return [ob,outline,*ends]
+
+
+class ParallaxSightlines:
+    """Two observer-to-star sight lines clipped to the illustrated body radii.
+
+    All centres/radii use the same display units. Sight lines intentionally
+    meet the surfaces, and show the directions to the target centre. Call
+    update with two observer centres and one common stellar centre each frame.
+    """
+    def __init__(self, studio, radius=.015, materials=(m.CYAN, m.GOLD)):
+        if not np.isfinite(radius) or radius <= 0 or len(materials) != 2:
+            raise ValueError("provide a positive radius and two materials")
+        self.lines = [bc.rod(studio, (0, 0, 0), (0, 0, 1), radius, mat, "stellar sightline")
+                      for mat in materials]
+
+    @staticmethod
+    def segments(observers, target, observer_radius, target_radius):
+        obs, star = np.asarray(observers, float), np.asarray(target, float)
+        if obs.shape != (2, 3) or star.shape != (3,) or not np.isfinite(obs).all() or not np.isfinite(star).all():
+            raise ValueError("two 3D observer positions and one 3D target required")
+        radii = np.array([observer_radius, target_radius], float)
+        if not np.isfinite(radii).all() or np.any(radii < 0):
+            raise ValueError("invalid illustrated radius")
+        delta = star - obs
+        lengths = np.linalg.norm(delta, axis=1)
+        if np.any(lengths <= radii.sum()):
+            raise ValueError("illustrated bodies overlap")
+        direction = delta / lengths[:, None]
+        return np.stack((obs + direction * observer_radius,
+                         star - direction * target_radius), axis=1)
+
+    def update(self, observers, target, observer_radius=0., target_radius=0.):
+        for ob, (a, b) in zip(self.lines, self.segments(observers, target, observer_radius, target_radius)):
+            set_rod_between(ob, a, b, 1.)

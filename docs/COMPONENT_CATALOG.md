@@ -10,6 +10,7 @@
 | scienceframe.materials | Material、hexmat、STEEL、BRASS、COPPER、BASE、CERAMIC、RUBBER、STAGE、INLAY、PATH、通用颜色及 ACCENT_* | 通用 PBR 常量材质；复杂节点/透明选原生 Blender | tests/test_hybrid.py |
 | scienceframe.publish_layout | portrait_rect、safety_filter、composition_filter | 所有竖屏自动完整内容安全区尺寸和FFmpeg预览/正式合成；横屏/方形不改变，不影响源模型或单独封面 | tests/test_publish_layout.py、实际短片回归 |
 | scienceframe.domains.models | set_wire_points、set_rod_between、set_visible | 更新已有曲线、杆件和可见性；非零长度、固定控制点数 | 数学、天文、化学、工程示例 |
+| scienceframe.blender_export | snapshot 的 sf_immutable_geometry 网格选项 | 仅显式标记、无修改器、无形态键、无网格动画的刚性网格按 Blender session_uid 在同批次复用求值结果。对象变换和材质逐帧读取；不得标记变形网格 | tests/test_immutable_export.py 逐帧 RGB 和动态对照；episodes/stellar-distance 全集预览 |
 
 ## 物理
 | 模块 | 组件/能力 | 参数与边界 | 验证入口 |
@@ -48,3 +49,10 @@
 |---|---|---|---|
 | scienceframe.domains.astronomy | KeplerOrbit | 理想束缚两体椭圆；a、e、T、位置速度与扫掠面积；非精密星历 | tests/test_astronomy.py |
 | scienceframe.domains.astronomy.models | OrbitModel、sector_model | 恒星/行星教学球体、椭圆轨道、径向线、实际数值扫过扇形；半径安全间距及比例限制 | examples/astronomy/kepler-areas |
+| scienceframe.domains.astronomy.parallax | AnnualParallax | 正视差（角秒）、黄纬（度）、自行（角秒/年）→ 观测点、切平面周年偏移、合成星位、秒差距。圆轨道、小角近似，非精密星历或含噪星表反演 | tests/test_parallax.py；episodes/stellar-distance 观测轨道、极区星像与测距例 |
+| scienceframe.domains.astronomy.models | ParallaxSightlines、ParallaxSightlines.segments | 两个三维观测位置和同一目标中心，按半径截断双视线。球体不得重叠，零半径可表示入口瞳中心 | tests/test_parallax.py；episodes/stellar-distance 外景与三角形逐帧截断视线 |
+| scienceframe.domains.astronomy.parallax | PolarField.project | 固定朝 +Z 的正立针孔投影，画面向右 +X、向上 −Y，观察点和光源同单位，焦距决定输出单位；须为正深度。非仪器畸变解算 | tests/test_astro_observer.py；episodes/stellar-distance 镜内双星位移，数值与 Blender 透视相机对照 |
+| scienceframe.domains.astronomy.telescope | SpaceTelescope、pose、show | 原生镜筒、口径、消光环、热控舱、阵列翼。length 正，局部 +Z 光轴，wing 不能与光轴共线，涂层为不透明 PBR 近似，非光学追迹 | tests/test_astro_observer.py 实际导出尺寸、姿态、GL 出图；episodes/stellar-distance 近景及公转预览 |
+| scienceframe.domains.astronomy.photospheres | globe、surface_tiles、land_mask | 地球、金星、太阳与恒星的原生多材质球面。地球需经度接缝已切开的经纬度面 shp，最少 64×40；云带、色调、光球纹理为程序化教学示意 | tests/test_astro_observer.py；episodes/stellar-distance 地球近景 928×464、金星示意云层 384×192、日地全景混合预览 |
+| scienceframe.domains.astronomy.parallax | fit_positions | 给定黄纬、至少三个历元（年）和两轴星位（角秒），联合求起始位置、自行和带符号的视差。等权、圆轨道，要求满秩；单一季节不可解 | tests/test_astro_distance.py；episodes/stellar-distance 三年 13 次采样、年度差及扣除自行预览 |
+| scienceframe.domains.astronomy.photometry | irradiance、luminosity_from_flux、luminosity_distance | 各向同性点光源、消光已校正，光度、辐照度与距离须为同一单位体系下的正有限数。未处理宇宙学红移 | tests/test_astro_distance.py；episodes/stellar-distance 等立体角球面扩展与等光度测距例 |

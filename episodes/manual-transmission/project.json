@@ -139,5 +139,5 @@
   "output_name": "manual-transmission",
   "cover_cue": "overview",
   "cover_progress": 0.25,
-  "crf": 8
+  "crf": 18
 }

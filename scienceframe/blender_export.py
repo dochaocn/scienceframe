@@ -135,7 +135,20 @@ def snapshot(studio,folder,frame,geometry_cache):
         # Do not cache by pointer across frames: modifiers/shape keys may change geometry.
         if ob.type=="MESH":
             data=ob.data;key=data.as_pointer()
-            if key not in cache:cache[key]=mesh_parts(data,folder,geometry_cache)
+            if key not in cache:
+                # Explicit opt-in for a rigid mesh authored once in blender_setup.
+                # The original Blender ID is unique through this export batch.
+                # Never use a temporary dependency-graph pointer across frames.
+                src=original.data
+                if (src.get("sf_immutable_geometry",False) and not original.modifiers
+                    and src.shape_keys is None and src.animation_data is None
+                    and hasattr(src,"session_uid")):
+                    rigid=("rigid",src.session_uid)
+                    if rigid not in geometry_cache:
+                        geometry_cache[rigid]=mesh_parts(data,folder,geometry_cache)
+                    cache[key]=geometry_cache[rigid]
+                else:
+                    cache[key]=mesh_parts(data,folder,geometry_cache)
             parts=cache[key]
         else:
             data=ob.to_mesh()
